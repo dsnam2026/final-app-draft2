@@ -1,3 +1,20 @@
+
+import streamlit as st
+from supabase import create_client, Client
+
+# Supabase 연결
+@st.cache_resource
+def init_supabase():
+    url = st.secrets["SUPABASE_URL"]
+    key = st.secrets["SUPABASE_KEY"]
+
+    return create_client(url, key)
+
+supabase = init_supabase()
+
+st.success("Supabase 연결 성공!")
+
+
 """배워voca (Baewo-Voca) – 픽셀 게임풍 영어 단어 학습 앱 (Streamlit 멀티페이지 · Supabase)
 
   · Lesson 3 단계별 페이지(초등 / 중학교 / 고등학교): ① 단어(카드·퀴즈·단어장) → ② 지문 읽기 → ③ 문법
@@ -55,19 +72,3 @@ else:
     ui.show_flash()
 
 nav.run()
-
-
-import streamlit as st
-from supabase import create_client, Client
-
-# Supabase 연결
-@st.cache_resource
-def init_supabase():
-    url = st.secrets["SUPABASE_URL"]
-    key = st.secrets["SUPABASE_KEY"]
-
-    return create_client(url, key)
-
-supabase = init_supabase()
-
-st.success("Supabase 연결 성공!")
