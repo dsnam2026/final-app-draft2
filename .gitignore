@@ -1,0 +1,9 @@
+# 진짜 비밀 정보는 GitHub에 올리지 않아요
+.streamlit/secrets.toml
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
