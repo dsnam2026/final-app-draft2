@@ -55,3 +55,19 @@ else:
     ui.show_flash()
 
 nav.run()
+
+
+import streamlit as st
+from supabase import create_client, Client
+
+# Supabase 연결
+@st.cache_resource
+def init_supabase():
+    url = st.secrets["SUPABASE_URL"]
+    key = st.secrets["SUPABASE_KEY"]
+
+    return create_client(url, key)
+
+supabase = init_supabase()
+
+st.success("Supabase 연결 성공!")
